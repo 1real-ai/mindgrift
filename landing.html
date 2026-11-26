@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>mindgrift — Your browser's memory leak</title>
+  <meta name="description" content="Chrome extension that steals context from every page and feeds it to Claude. Your vault remembers everything.">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #0a0a0a;
+      color: #e0e0e0;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 600px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 3.5rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .tagline {
+      font-size: 1.5rem;
+      color: #999;
+      margin-bottom: 3rem;
+      font-weight: 300;
+    }
+
+    .demo {
+      background: #111;
+      border: 1px solid #222;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 3rem;
+      text-align: left;
+      font-family: 'Courier New', monospace;
+      font-size: 0.9rem;
+    }
+
+    .demo-line {
+      margin-bottom: 10px;
+      opacity: 0.8;
+    }
+
+    .demo-cmd {
+      color: #667eea;
+      font-weight: 600;
+    }
+
+    .features {
+      display: grid;
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+      text-align: left;
+    }
+
+    .feature {
+      background: #111;
+      border: 1px solid #222;
+      border-radius: 8px;
+      padding: 20px;
+    }
+
+    .feature h3 {
+      color: #667eea;
+      margin-bottom: 0.5rem;
+      font-size: 1.1rem;
+    }
+
+    .feature p {
+      color: #999;
+      font-size: 0.95rem;
+    }
+
+    .cta {
+      display: inline-block;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 16px 40px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.1rem;
+      margin-bottom: 2rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+    }
+
+    .waitlist {
+      background: #111;
+      border: 1px solid #333;
+      border-radius: 6px;
+      padding: 12px 20px;
+      color: #e0e0e0;
+      font-size: 1rem;
+      width: 300px;
+      margin: 0 auto 1rem;
+      text-align: center;
+    }
+
+    .waitlist::placeholder {
+      color: #666;
+    }
+
+    .waitlist-btn {
+      background: #667eea;
+      color: white;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: background 0.2s;
+    }
+
+    .waitlist-btn:hover {
+      background: #5568d3;
+    }
+
+    .footer {
+      margin-top: 4rem;
+      color: #666;
+      font-size: 0.9rem;
+    }
+
+    .footer a {
+      color: #667eea;
+      text-decoration: none;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 640px) {
+      h1 { font-size: 2.5rem; }
+      .tagline { font-size: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>mindgrift</h1>
+    <p class="tagline">Your browser's memory leak</p>
+
+    <div class="demo">
+      <div class="demo-line"><span class="demo-cmd">Cmd+Shift+Y</span> on any page</div>
+      <div class="demo-line">→ Claude reads what you see</div>
+      <div class="demo-line">→ Searches your vault for context</div>
+      <div class="demo-line">→ Answers with full memory</div>
+      <div class="demo-line"><span class="demo-cmd">/capture</span> saves to vault forever</div>
+    </div>
+
+    <div class="features">
+      <div class="feature">
+        <h3>🧠 Vault Memory</h3>
+        <p>Every page you analyze gets cross-referenced with your Obsidian vault. Claude knows what you knew yesterday.</p>
+      </div>
+
+      <div class="feature">
+        <h3>👁️ Cheap Vision</h3>
+        <p>DOM snapshot extracts visible text for $0.015 per query. Screenshot vision for $0.08 when you need it.</p>
+      </div>
+
+      <div class="feature">
+        <h3>🔓 BYO Model</h3>
+        <p>AWS Bedrock, Ollama, local models. Your keys, your data, your control. No vendor lock.</p>
+      </div>
+
+      <div class="feature">
+        <h3>⚡ Power Commands</h3>
+        <p><code>/capture</code> saves pages, <code>/note &lt;text&gt;</code> adds to projects, <code>/search &lt;term&gt;</code> greps vault.</p>
+      </div>
+    </div>
+
+    <a href="https://github.com/1real-ai/mindgrift" class="cta">Install Now (Free)</a>
+
+    <div style="margin-bottom: 2rem;">
+      <input type="email" class="waitlist" placeholder="your@email.com" id="email">
+      <br><br>
+      <button class="waitlist-btn" onclick="joinWaitlist()">Join Waitlist for Hosted</button>
+    </div>
+
+    <div class="footer">
+      <p>Open source • Chrome extension • <a href="https://github.com/1real-ai/mindgrift">GitHub</a></p>
+      <p style="margin-top: 1rem;">Built by <a href="https://1real.ai">1REAL.ai</a> • Made for power users who remember everything</p>
+    </div>
+  </div>
+
+  <script>
+    function joinWaitlist() {
+      const email = document.getElementById('email').value;
+      if (!email || !email.includes('@')) {
+        alert('Valid email required');
+        return;
+      }
+
+      // TODO: Send to backend
+      fetch('https://api.1real.ai/waitlist/mindgrift', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, source: 'landing' })
+      })
+      .then(res => res.ok ? alert('✓ You\'re on the list!') : alert('Error. Try again.'))
+      .catch(() => alert('Error. Try again.'));
+
+      document.getElementById('email').value = '';
+    }
+  </script>
+</body>
+</html>

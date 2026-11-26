@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EWBQVM43E0"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-EWBQVM43E0');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Get a Free AI API Key — mindgrift guide</title>
+  <meta name="description" content="Step-by-step wizard to get a free AI API key from Google, GitHub, Groq, or Anthropic. Secure, tested, free and open.">
+  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="guide.css?v=2">
+  <link rel="alternate" hreflang="en" href="https://mindgrift.1real.ai/guide.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://mindgrift.1real.ai/guide.html?lang=pt">
+  <link rel="alternate" hreflang="x-default" href="https://mindgrift.1real.ai/guide.html">
+  <link rel="stylesheet" href="i18n.css?v=3">
+</head>
+<body>
+
+<!-- ── Nav ── -->
+<nav>
+  <div class="nav-content">
+    <a href="/" class="logo">mindgrift</a>
+    <div class="nav-links">
+      <a href="/">Home</a>
+      <a href="/local-setup.html">Local Setup</a>
+      <a href="/security.html">Security</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ── Main content ── -->
+<div id="guide-content">
+
+  <section class="guide-hero">
+    <div class="container">
+      <div class="hero-eyebrow">
+        <span class="dot"></span>
+        Free API keys — 5 minutes
+      </div>
+      <h1>Get your first AI API key</h1>
+      <p>Pick a provider below. We walk you through every click, explain every permission, and test your key live.</p>
+    </div>
+  </section>
+
+  <figure class="media">
+    <img class="media-en" src="assets/api-key-wizard-en.gif" alt="Animated screenshots of the mindgrift API key guide: choose Google Gemini, GitHub Models, Groq or Anthropic, follow the numbered steps and test the key." width="900" height="622" loading="lazy">
+    <img class="media-pt" src="assets/api-key-wizard-pt.gif" alt="Capturas animadas do guia de chaves de API do mindgrift: escolha Google Gemini, GitHub Models, Groq ou Anthropic, siga os passos numerados e teste a chave." width="900" height="622" loading="lazy">
+    <figcaption>Animated tour of the API key guide: pick a provider, then follow the steps to create and test a key. These are screenshots of the guide pages, not of the extension itself.</figcaption>
+  </figure>
+
+  <div class="wizard-container">
+
+    <!-- Provider selector -->
+    <div class="provider-grid">
+      <button class="provider-btn active" onclick="selectProvider('gemini')">
+        <span class="p-emoji">🟦</span>
+        <span class="p-name">Google Gemini</span>
+        <span class="p-badge free">Free forever</span>
+      </button>
+      <button class="provider-btn" onclick="selectProvider('github')">
+        <span class="p-emoji">⚫</span>
+        <span class="p-name">GitHub Models</span>
+        <span class="p-badge free">Free</span>
+      </button>
+      <button class="provider-btn" onclick="selectProvider('groq')">
+        <span class="p-emoji">⚡</span>
+        <span class="p-name">Groq</span>
+        <span class="p-badge free">Free tier</span>
+      </button>
+      <button class="provider-btn" onclick="selectProvider('anthropic')">
+        <span class="p-emoji">🟠</span>
+        <span class="p-name">Anthropic</span>
+        <span class="p-badge credit">$5 credit</span>
+      </button>
+    </div>
+
+    <!-- ── GEMINI ── -->
+    <div class="wizard-panel active" id="panel-gemini">
+      <div class="provider-header">
+        <div class="provider-header-icon">🟦</div>
+        <div>
+          <h2>Google Gemini API</h2>
+          <p>Most generous free tier of any major AI provider. Gemini 2.0 Flash Lite: 1,500 requests/day, free forever. No credit card required.</p>
+          <div class="provider-free-tag">✓ 1,500 req/day free · no card needed · instant access</div>
+        </div>
+      </div>
+
+      <div class="wizard-step">
+        <div class="step-header">
+          <div class="step-num" id="gem-n1">1</div>
+          <div class="step-title">Open Google AI Studio</div>
+          <input type="checkbox" class="step-done-cb" onchange="markDone(this,'gem-n1')">
+        </div>
+        <div class="step-body">
+          <p>Google AI Studio is the web console for Gemini API keys. Sign in with any Google account — it's free.</p>
+          <a href="https://aistudio.google.com" target="_blank" rel="noopener" class="step-link">🔗 Open aistudio.google.com ↗</a>
+          <div class="security-note"><strong>Security:</strong> This is Google's official domain. Never enter your Google password on any other site offering "free Gemini keys".</div>
+        </div>
+      </div>
+
+      <div class="wizard-step">
+        <div class="step-header">
+          <div class="step-num" id="gem-n2">2</div>
+          <div class="step-title">Click "Get API Key"</div>
+          <input type="checkbox" class="step-done-cb" onchange="markDone(this,'gem-n2')">
+        </div>
+        <div class="step-body">
+          <p>In the left sidebar, click <strong>"Get API key"</strong>, then click <strong>"Create API key"</strong>. When prompted, choose <strong>"Create API key in new project"</strong> (creates a free Gemini project).</p>
+          <div class="security-note"><strong>Permissions granted:</strong> Only "Generative Language API" access. Google does NOT gain access to your Google account data, Drive, Gmail, or anything else.</div>
+        </div>
+      </div>
+
+      <div class="wizard-step">
+        <div class="step-header">
+          <div class="step-num" id="gem-n3">3</div>
+          <div class="step-title">Copy your key</div>
+          <input type="checkbox" class="step-done-cb" onchange="markDone(this,'gem-n3')">
+        </div>
+        <div class="step-body">
+          <p>Your key will appear — starts with <strong>AIzaSy</strong>. Click the copy icon. Treat it like a password.</p>
+          <div class="key-format-tag">Format: AIzaSy[33 characters] · total 39 chars</div>
+          <div class="security-note"><strong>Keep it secret:</strong> Never paste it in a chat, GitHub commit, or email. If you accidentally expose it, go back to AI Studio → delete it → create a new one.</div>
+        </div>
+      </div>
+
+      <div class="wizard-step">
+        <div class="step-header">
+          <div class="step-num" id="gem-n4">4</div>
+          <div class="step-title">Test your key live</div>
+          <input type="checkbox" class="step-done-cb" onchange="markDone(this,'gem-n4')">
+        </div>
+        <div class="step-body">
+          <p>Paste your key below. We'll make a real API call to Gemini Flash Lite and show the response.</p>
+          <div class="key-tester">
+            <h3>Live API Test</h3>
+            <p>Paste your Gemini key — it stays in your browser, never sent to our servers.</p>
+            <div class="key-input-row">
+              <input type="password" class="key-input" id="gemini-key-input" placeholder="AIzaSy..." autocomplete="off">
+              <button class="key-test-btn" onclick="testGemini()">Test →</button>
+            </div>
+            <div class="test-result" id="gemini-test-result"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wizard-step">
+        <div class="step-header">
+          <div class="step-num" id="gem-n5">5</div>
+          <div class="step-title">Add to mindgrift</div>
+          <input type="checkbox" class="step-done-cb" onchange="markDone(this,'gem-n5')">
+        </div>
+        <div class="step-body">
+          <p>Open <code>mindgrift/jarvis-host.py</code> and find the config section:</p>
+          <div class="config-section">
+            <h4>Edit jarvis-host.py</h4>
+            <div class="cmd-block">
+              <span>PROVIDER = "google"</span>
+              <button class="cmd-copy" onclick="copyCmd(this,'PROVIDER = &quot;google&quot;')">copy</button>
+            </div>
+            <div class="cmd-block">
+              <span>GOOGLE_API_KEY = "AIzaSy..."</span>
+              <button class="cmd-copy" onclick="copyCmd(this,'GOOGLE_API_KEY = &quot;AIzaSy...&quot;')">copy</button>
+            </div>
+            <div class="cmd-block">
+              <span>MODEL = "gemini-2.0-flash-lite"</span>
+              <button class="cmd-copy" onclick="copyCmd(this,'MODEL = &quot;gemini-2.0-flash-lite&quot;')">copy</button>
+            </div>
+            <p>Restart the native host: kill any running <code>jarvis-host.py</code> process, then press <kbd>Cmd+Shift+Y</kbd> in Chrome to wake it.</p>
+          </div>
+        </div>
+      </div>
+    </div><!-- /gemini -->
+
+    <!-- ── GITHUB MODELS ── -->
+    <div class="wizard-panel" id="panel-github">
+      <div class="provider-header">
+        <div class="provider-header-icon">⚫</div>
+        <div>
+          <h2>GitHub Models</h2>
+          <p>Free access to GPT-4o, Llama 3, Phi-4 and more — included with any free GitHub account. Uses GitHub Personal Access Tokens.</p>
+          <div class="provider-free-tag">✓ Free with GitHub account · 8 models available · rate limited</div>
+        </div>
+      </div>
+
+      <div class="wizard-step">
+        <div class="step-header">
+          <div class="step-num" id="gh-n1">1</div>
+          <div class="step-title">Create or log into GitHub</div>
+          <input type="checkbox" class="step-done-cb" onchange="markDone(this,'gh-n1')">
+        </div>
+        <div class="step-body">
+          <p>You need a free GitHub account. If you don't have one, create it — it's free and takes 2 minutes.</p>
+          <a href="https://github.com/signup" target="_blank" rel="noopener" class="step-link">🔗 Create free GitHub account ↗</a>
+          <a href="https://github.com/login" target="_blank" rel="noopener" class="step-link">🔗 Log in to GitHub ↗</a>
+        </div>
+      </div>
+
+      <div class="wizard-step">
+        <div class="step-header">
+          <div class="step-num" id="gh-n2">2</div>
+          <div class="step-title">Create a Personal Access Token</div>
+          <input type="checkbox" class="step-done-cb" onchange="markDone(this,'gh-n2')">
+        </div>
+        <div class="step-body">
+          <p>Go to GitHub Settings → Developer settings → Fine-grained tokens → Generate new token.</p>
+          <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener" class="step-link">🔗 Create token (direct link) ↗</a>
+          <p>Set these fields:</p>
+          <div class="cmd-block"><span>Token name: mindgrift-models</span><button class="cmd-copy" onclick="copyCmd(this,'mindgrift-models')">copy</button></div>
+          <div class="cmd-block"><span>Expiration: 1 year</span></div>
+          <div class="security-note"><strong>Permissions needed:</strong> Under "Repository access" select "Public Repositories (read-only)". Under "Account Permissions" → "Models" → Read. That's it — no write access, no private repo access.</div>
+        </div>
+      </div>
+
+      <div class="wizard-step">
+        <div class="step-header">
+          <div class="step-num" id="gh-n3">3</div>
+          <div class="step-title">Copy your token</div>
+          <input type="checkbox" class="step-done-cb" onchange="markDone(this,'gh-n3')">
+        </div>
+        <div class="step-body">
+          <p>After clicking "Generate token", copy it immediately — GitHub only shows it once.</p>
+          <div class="key-format-tag">Format: github_pat_[82 characters]</div>
+          <div class="security-note"><strong>If you miss it:</strong> Delete the token and create a new one. Never store it in plaintext — use your OS keychain or a password manager.</div>
+        </div>
+      </div>
+
+      <div class="wizard-step">
+        <div class="step-header">
+          <div class="step-num" id="gh-n4">4</div>
+          <div class="step-title">Add to mindgrift</div>
+          <input type="checkbox" class="step-done-cb" onchange="markDone(this,'gh-n4')">
+        </div>
+        <div class="step-body">
+          <div class="config-section">
+            <h4>Edit jarvis-host.py</h4>
+            <div class="cmd-block"><span>PROVIDER = "github"</span><button class="cmd-copy" onclick="copyCmd(this,'PROVIDER = &quot;github&quot;')">copy</button></div>
+            <div class="cmd-block"><span>GITHUB_TOKEN = "github_pat_..."</span><button class="cmd-copy" onclick="copyCmd(this,'GITHUB_TOKEN = &quot;github_pat_...&quot;')">copy</button></div>
+            <div class="cmd-block"><span>MODEL = "gpt-4o-mini"</span><button class="cmd-copy" onclick="copyCmd(this,'MODEL = &quot;gpt-4o-mini&quot;')">copy</button></div>
+            <p>Available models: <code>gpt-4o</code>, <code>gpt-4o-mini</code>, <code>Llama-3.2-11B-Vision-Instruct</code>, <code>Phi-4</code></p>
+          </div>
+        </div>
+      </div>
+    </div><!-- /github -->
+
+    <!-- ── GROQ ── -->
+    <div class="wizard-panel" id="panel-groq">
+      <div class="provider-header">
+        <div class="provider-header-icon">⚡</div>
+        <div>
+          <h2>Groq</h2>
+          <p>Fastest inference available. Free tier: 30 requests/minute, 14,400/day. Llama 3.1 runs faster than GPT-4o at zero cost. Best for daily driver use.</p>
+          <div class="provider-free-tag">✓ 14,400 req/day free · fastest LLM inference · no card needed</div>
+        </div>
+      </div>
+
+      <div class="wizard-step">
+        <div class="step-header">
+          <div class="step-num" id="gq-n1">1</div>
+          <div class="step-title">Create a Groq account</div>
+          <input type="checkbox" class="step-done-cb" onchange="markDone(this,'gq-n1')">
+        </div>
+        <div class="step-body">
+          <p>Go to console.groq.com and sign up. You can use Google or GitHub SSO — no credit card needed.</p>
+          <a href="https://console.groq.com/login" target="_blank" rel="noopener" class="step-link">🔗 Open Groq Console ↗</a>
+          <div class="security-note"><strong>Privacy:</strong> Groq does not train on your prompts by default. Their privacy policy: prompts deleted after 30 days, no training use without opt-in.</div>
+        </div>
+      </div>
+
+      <div class="wizard-step">
+        <div class="step-header">
+          <div class="step-num" id="gq-n2">2</div>
+          <div class="step-title">Create an API key</div>
+          <input type="checkbox" class="step-done-cb" onchange="markDone(this,'gq-n2')">
+        </div>
+        <div class="step-body">
+          <p>In the left sidebar, click <strong>"API Keys"</strong> → <strong>"Create API Key"</strong>. Name it something you'll recognise.</p>
+          <div class="cmd-block"><span>Name: mindgrift</span><button class="cmd-copy" onclick="copyCmd(this,'mindgrift')">copy</button></div>
+          <div class="key-format-tag">Format: gsk_[52 characters]</div>
+        </div>
+      </div>
+
+      <div class="wizard-step">
+        <div class="step-header">
+          <div class="step-num" id="gq-n3">3</div>
+          <div class="step-title">Test your key live</div>
+          <input type="checkbox" class="step-done-cb" onchange="markDone(this,'gq-n3')">
+        </div>
+        <div class="step-body">
+          <div class="key-tester">
+            <h3>Live API Test</h3>
+            <p>Paste your Groq key — stays in your browser only.</p>
+            <div class="key-input-row">
+              <input type="password" class="key-input" id="groq-key-input" placeholder="gsk_..." autocomplete="off">
+              <button class="key-test-btn" onclick="testGroq()">Test →</button>
+            </div>
+            <div class="test-result" id="groq-test-result"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wizard-step">
+        <div class="step-header">
+          <div class="step-num" id="gq-n4">4</div>
+          <div class="step-title">Add to mindgrift</div>
+          <input type="checkbox" class="step-done-cb" onchange="markDone(this,'gq-n4')">
+        </div>
+        <div class="step-body">
+          <div class="config-section">
+            <h4>Edit jarvis-host.py</h4>
+            <div class="cmd-block"><span>PROVIDER = "groq"</span><button class="cmd-copy" onclick="copyCmd(this,'PROVIDER = &quot;groq&quot;')">copy</button></div>
+            <div class="cmd-block"><span>GROQ_API_KEY = "gsk_..."</span><button class="cmd-copy" onclick="copyCmd(this,'GROQ_API_KEY = &quot;gsk_...&quot;')">copy</button></div>
+            <div class="cmd-block"><span>MODEL = "llama-3.1-8b-instant"</span><button class="cmd-copy" onclick="copyCmd(this,'MODEL = &quot;llama-3.1-8b-instant&quot;')">copy</button></div>
+            <p>Other good free models: <code>llama-3.3-70b-versatile</code> (smarter, slower), <code>gemma2-9b-it</code></p>
+          </div>
+        </div>
+      </div>
+    </div><!-- /groq -->
+
+    <!-- ── ANTHROPIC ── -->
+    <div class="wizard-panel" id="panel-anthropic">
+      <div class="provider-header">
+        <div class="provider-header-icon">🟠</div>
+        <div>
+          <h2>Anthropic (Claude)</h2>
+          <p>New accounts get $5 free credit — enough for thousands of Haiku queries. No free tier after that, but Haiku is very cheap (~$0.001/query). Best model quality.</p>
+          <div class="provider-free-tag" style="background:rgba(251,191,36,0.1);border-color:rgba(251,191,36,0.3);color:var(--amber)">$5 credit for new accounts · card required after</div>
+        </div>
+      </div>
+
+      <div class="wizard-step">
+        <div class="step-header">
+          <div class="step-num" id="an-n1">1</div>
+          <div class="step-title">Create Anthropic Console account</div>
+          <input type="checkbox" class="step-done-cb" onchange="markDone(this,'an-n1')">
+        </div>
+        <div class="step-body">
+          <p>Go to console.anthropic.com and sign up with your email. New accounts receive $5 in API credit automatically — no credit card required to start.</p>
+          <a href="https://console.anthropic.com/login" target="_blank" rel="noopener" class="step-link">🔗 Open Anthropic Console ↗</a>
+          <div class="security-note"><strong>Note:</strong> The $5 credit is for the API console, separate from Claude.ai (the chat product). You need the API console to get a key.</div>
+        </div>
+      </div>
+
+      <div class="wizard-step">
+        <div class="step-header">
+          <div class="step-num" id="an-n2">2</div>
+          <div class="step-title">Create an API key</div>
+          <input type="checkbox" class="step-done-cb" onchange="markDone(this,'an-n2')">
+        </div>
+        <div class="step-body">
+          <p>In the sidebar, click <strong>"API Keys"</strong> → <strong>"Create Key"</strong>. Give it a name you'll recognise.</p>
+          <div class="cmd-block"><span>Name: mindgrift-local</span><button class="cmd-copy" onclick="copyCmd(this,'mindgrift-local')">copy</button></div>
+          <div class="key-format-tag">Format: sk-ant-api03-[95 characters]</div>
+          <div class="security-note"><strong>This key appears only once.</strong> Copy it immediately and save it in your OS keychain (Keychain Access on Mac, Credential Manager on Windows).</div>
+        </div>
+      </div>
+
+      <div class="wizard-step">
+        <div class="step-header">
+          <div class="step-num" id="an-n3">3</div>
+          <div class="step-title">Add to mindgrift</div>
+          <input type="checkbox" class="step-done-cb" onchange="markDone(this,'an-n3')">
+        </div>
+        <div class="step-body">
+          <div class="config-section">
+            <h4>Edit jarvis-host.py</h4>
+            <div class="cmd-block"><span>PROVIDER = "anthropic"</span><button class="cmd-copy" onclick="copyCmd(this,'PROVIDER = &quot;anthropic&quot;')">copy</button></div>
+            <div class="cmd-block"><span>ANTHROPIC_API_KEY = "sk-ant-..."</span><button class="cmd-copy" onclick="copyCmd(this,'ANTHROPIC_API_KEY = &quot;sk-ant-...&quot;')">copy</button></div>
+            <div class="cmd-block"><span>MODEL = "claude-haiku-4-5-20251001"</span><button class="cmd-copy" onclick="copyCmd(this,'MODEL = &quot;claude-haiku-4-5-20251001&quot;')">copy</button></div>
+            <p>Haiku is the cheapest Claude model (~$0.0008/1k tokens input). Your $5 credit = ~6,000 typical queries.</p>
+          </div>
+        </div>
+      </div>
+    </div><!-- /anthropic -->
+
+  </div><!-- /wizard-container -->
+  <p class="guide-tip" style="text-align:center;color:var(--text-dim);font-size:.9rem;margin:32px auto;max-width:640px">This guide is free and always will be. Found it useful? <a href="https://buy.stripe.com/28EbJ08ox3hl7qZ8XidEs01" rel="noopener" style="color:var(--primary-light)">Tip $1 (optional)</a>.</p>
+
+</div><!-- /guide-content -->
+
+<script>
+// ── Provider switching ──
+function selectProvider(id) {
+  document.querySelectorAll('.provider-btn').forEach(function(b) { b.classList.remove('active'); });
+  document.querySelectorAll('.wizard-panel').forEach(function(p) { p.classList.remove('active'); });
+  event.currentTarget.classList.add('active');
+  document.getElementById('panel-' + id).classList.add('active');
+}
+
+// ── Step done checkmarks ──
+function markDone(cb, numId) {
+  var el = document.getElementById(numId);
+  if (!el) return;
+  if (cb.checked) {
+    el.classList.add('done');
+    el.textContent = '✓';
+  } else {
+    el.classList.remove('done');
+    el.textContent = numId.replace(/\D/g,'').slice(-1);
+  }
+}
+
+// ── Copy command ──
+function copyCmd(btn, text) {
+  var clean = text.replace(/&quot;/g, '"');
+  navigator.clipboard.writeText(clean).then(function() {
+    btn.textContent = (window.i18nT||function(x){return x;})('copied!');
+    btn.classList.add('copied');
+    setTimeout(function() { btn.textContent = (window.i18nT||function(x){return x;})('copy'); btn.classList.remove('copied'); }, 1500);
+  }).catch(function() {
+    var ta = document.createElement('textarea');
+    ta.value = clean;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    btn.textContent = (window.i18nT||function(x){return x;})('copied!');
+    setTimeout(function() { btn.textContent = (window.i18nT||function(x){return x;})('copy'); }, 1500);
+  });
+}
+
+// ── Live API tests ──
+function testGemini() {
+  var key = document.getElementById('gemini-key-input').value.trim();
+  var res = document.getElementById('gemini-test-result');
+  if (!key) { showResult(res, 'error', (window.i18nT||function(x){return x;})('Paste your key first.')); return; }
+  if (!/^AIza[0-9A-Za-z_-]{35}$/.test(key)) { showResult(res, 'error', (window.i18nT||function(x){return x;})('Key format looks wrong (should be 39 chars starting AIzaSy).')); return; }
+  var btn = event.currentTarget; btn.disabled = true; btn.textContent = (window.i18nT||function(x){return x;})('Testing...');
+  fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-lite:generateContent?key=' + key, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ contents: [{ parts: [{ text: 'Reply with exactly: key works' }] }] })
+  }).then(function(r) { return r.json(); }).then(function(data) {
+    if (data.candidates && data.candidates[0]) {
+      var text = data.candidates[0].content.parts[0].text;
+      showResult(res, 'success', (window.i18nT||function(x){return x;})('✓ Key works! Response: "') + text.trim() + '"');
+    } else if (data.error) {
+      showResult(res, 'error', (window.i18nT||function(x){return x;})('✗ API error: ') + data.error.message);
+    }
+  }).catch(function(err) {
+    showResult(res, 'error', (window.i18nT||function(x){return x;})('✗ Network error. Check console for details.'));
+  }).finally(function() { btn.disabled = false; btn.textContent = (window.i18nT||function(x){return x;})('Test →'); });
+}
+
+function testGroq() {
+  var key = document.getElementById('groq-key-input').value.trim();
+  var res = document.getElementById('groq-test-result');
+  if (!key) { showResult(res, 'error', (window.i18nT||function(x){return x;})('Paste your key first.')); return; }
+  if (!/^gsk_[A-Za-z0-9]{52}/.test(key)) { showResult(res, 'error', (window.i18nT||function(x){return x;})('Key format looks wrong (should start gsk_ followed by 52 chars).')); return; }
+  var btn = event.currentTarget; btn.disabled = true; btn.textContent = (window.i18nT||function(x){return x;})('Testing...');
+  fetch('https://api.groq.com/openai/v1/chat/completions', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
+    body: JSON.stringify({ model: 'llama-3.1-8b-instant', messages: [{ role: 'user', content: 'Reply with exactly: key works' }], max_tokens: 10 })
+  }).then(function(r) { return r.json(); }).then(function(data) {
+    if (data.choices && data.choices[0]) {
+      showResult(res, 'success', (window.i18nT||function(x){return x;})('✓ Key works! Response: "') + data.choices[0].message.content.trim() + '"');
+    } else if (data.error) {
+      showResult(res, 'error', (window.i18nT||function(x){return x;})('✗ API error: ') + data.error.message);
+    }
+  }).catch(function() {
+    showResult(res, 'error', (window.i18nT||function(x){return x;})('✗ Request blocked by browser (CORS). Try testing in terminal: curl -H "Authorization: Bearer YOUR_KEY" https://api.groq.com/openai/v1/models'));
+  }).finally(function() { btn.disabled = false; btn.textContent = (window.i18nT||function(x){return x;})('Test →'); });
+}
+
+function showResult(el, type, msg) {
+  el.className = 'test-result show ' + type;
+  el.textContent = msg;
+}
+
+</script>
+
+<script src="i18n.js?v=7"></script>
+</body>
+</html>

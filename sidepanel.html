@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>mindgrift</title>
+  <link rel="stylesheet" href="sidebar.css">
+</head>
+<body class="mg-sidepanel-body">
+  <div id="jarvis-panel">
+    <div id="jarvis-header">
+      <div class="jarvis-header-left">
+        <h3>🧠 mindgrift <span class="mg-version">v2.0</span></h3>
+        <span id="jarvis-mode-badge" class="mg-badge mg-badge-ok">CDP + A11y</span>
+      </div>
+      <div class="jarvis-header-actions">
+        <button id="jarvis-clear-btn" class="mg-icon-btn" title="Clear conversation">🗑️</button>
+      </div>
+    </div>
+
+    <div id="jarvis-context-bar">
+      <span id="jarvis-context-text">📄 Loading active tab...</span>
+      <button id="jarvis-refresh-snapshot" class="mg-mini-btn" title="Inspect the A11y tree of the tab">⚡ Snapshot</button>
+    </div>
+
+    <div id="jarvis-quick-actions">
+      <button class="mg-chip" data-cmd="/fill">🚀 /fill</button>
+      <button class="mg-chip" data-cmd="/snapshot">🌳 /snapshot</button>
+      <button class="mg-chip" data-cmd="/capture">📌 /capture</button>
+      <button class="mg-chip" data-cmd="Fill in the fields on this page from my company profile">✍️ Auto-Fill</button>
+    </div>
+
+    <div id="jarvis-messages">
+      <div class="jarvis-message assistant">
+        Hi! I'm <strong>mindgrift</strong>.<br><br>
+        I read the page's accessibility tree (<code>[e1]</code>, <code>[e2]</code>) without spending screenshots, and run real clicks and typing through the <strong>Chrome DevTools Protocol (CDP)</strong>.<br><br>
+        • Ask: <em>"Fill in this form from my company profile"</em><br>
+        • Or use <code>/fill</code>, <code>/snapshot</code>, <code>/capture</code>, <code>/note &lt;text&gt;</code>, <code>/search &lt;term&gt;</code>
+      </div>
+    </div>
+
+    <div id="jarvis-turn-bar" style="display:none;">
+      <div id="jarvis-turn-label">Turn <span id="jarvis-turn-current">0</span>/<span id="jarvis-turn-max">35</span></div>
+      <div id="jarvis-turn-track"><div id="jarvis-turn-fill"></div></div>
+    </div>
+
+    <div id="jarvis-continue-bar" style="display:none;">
+      <span id="jarvis-continue-hint">⏸ Turn limit reached — the task may be incomplete.</span>
+      <button id="jarvis-continue-btn">▶ Continue</button>
+    </div>
+
+    <div id="jarvis-approval-banner" class="mg-approval-card" style="display:none;">
+      <div class="mg-approval-title">🛡️ Confirmation needed (stop before submit)</div>
+      <div id="jarvis-approval-summary" class="mg-approval-desc"></div>
+      <div class="mg-approval-buttons">
+        <button id="jarvis-approve-yes" class="mg-btn-approve">✅ Go ahead</button>
+        <button id="jarvis-approve-no" class="mg-btn-reject">❌ Cancel</button>
+      </div>
+    </div>
+
+    <div id="jarvis-input-container">
+      <div id="jarvis-vision-buttons">
+        <button class="jarvis-vision-btn" id="jarvis-vision" title="Extract the interactive tree [e1..eN] (<2KB)">🌳 A11y tree (free)</button>
+        <button class="jarvis-vision-btn" id="jarvis-photo" title="Capture a JPEG of the tab">📸 Screenshot</button>
+      </div>
+      <div id="jarvis-input-wrapper">
+        <textarea id="jarvis-input" placeholder="Tell me what to do, or ask (e.g. fill in this form)..." rows="1"></textarea>
+        <button id="jarvis-send">Run</button>
+      </div>
+    </div>
+  </div>
+  <script src="sidepanel.js"></script>
+</body>
+</html>

@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EWBQVM43E0"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-EWBQVM43E0');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>mindgrift — Your browser's second brain</title>
+  <meta name="description" content="mindgrift is an open-source Chrome extension that answers questions about any web page using your own notes. Choose 100% local, bring your own AI keys, or hosted (planned). Suited to UK small businesses that want control of their data.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=3">
+
+  <link rel="preconnect" href="https://www.googletagmanager.com">
+  <link rel="preconnect" href="https://www.google-analytics.com">
+  <link rel="alternate" hreflang="en" href="https://mindgrift.1real.ai/">
+  <link rel="alternate" hreflang="pt-BR" href="https://mindgrift.1real.ai/?lang=pt">
+  <link rel="alternate" hreflang="x-default" href="https://mindgrift.1real.ai/">
+  <link rel="stylesheet" href="i18n.css?v=3">
+  <link rel="canonical" href="https://mindgrift.1real.ai/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="mindgrift">
+  <meta property="og:title" content="mindgrift: ask AI about any web page, with your notes, kept on your machine">
+  <meta property="og:description" content="Open-source Chrome extension. 100% local, bring your own keys, or hosted (planned). Built with UK small businesses in mind.">
+  <meta property="og:url" content="https://mindgrift.1real.ai/">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "@id": "https://mindgrift.1real.ai/#app",
+    "name": "mindgrift",
+    "description": "Open-source Chrome extension with a local Python helper. Ask an AI about any web page and search your own Markdown or Obsidian notes. Choose 100% local, bring your own API keys, or (planned) hosted.",
+    "url": "https://mindgrift.1real.ai/",
+    "applicationCategory": "BrowserApplication",
+    "operatingSystem": "macOS",
+    "softwareVersion": "0.1",
+    "inLanguage": [
+      "en-GB",
+      "pt-BR"
+    ],
+    "license": "https://opensource.org/licenses/MIT",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "GBP"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "@id": "https://1real.ai/#org",
+      "name": "1REAL LTD",
+      "url": "https://1real.ai"
+    },
+    "author": {
+      "@type": "Organization",
+      "@id": "https://1real.ai/#org",
+      "name": "1REAL LTD",
+      "url": "https://1real.ai"
+    },
+    "sameAs": [
+      "https://github.com/1real-ai/mindgrift"
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "inLanguage": "en-GB",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is mindgrift?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "mindgrift is an open-source Chrome extension with a small local Python helper. Press Cmd+Shift+Y on any web page to ask an AI about it. It also searches your own folder of Markdown or Obsidian notes (your vault), so the answers reflect what you already know."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is mindgrift free?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Levels 1 and 2 are free, MIT-licensed software. With your own API key you pay only your AI provider for what you use, and a local model through Ollama costs nothing. Level 3 (hosted, planned at $9 a month) is not available yet."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Where is my data stored?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "In Levels 1 and 2 your notes stay in a folder on your own computer. In Level 2 the page text and the notes relevant to your question go straight to the AI provider you chose, using your own key. Our servers are not in that path."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can a UK small business use it with client information?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Level 1 keeps everything on your own machine, which may help a UK business limit where client and staff information goes. Whether a particular use meets UK GDPR depends on your circumstances. This is not legal advice, so check the ICO's guidance or ask a qualified adviser."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which AI models can I use?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A local model through Ollama, or your own API key. Our key guide covers Google Gemini, GitHub Models, Groq and Anthropic, and the README also describes AWS Bedrock."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What do I need to run it?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A Mac with Chrome, Python 3.9 or newer, and a folder for your notes (an empty folder is fine). Linux and Windows support are in progress."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I install it?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Follow the step-by-step local setup guide, or run the guided installer: curl -fsSL https://mindgrift.1real.ai/install-guided.sh | bash. No programming experience is needed."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How much does each question cost with my own key?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Roughly $0.01 for a text snapshot of the page and roughly $0.08 with a screenshot. These are estimates, and provider prices change."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How is mindgrift different from the Claude Chrome extension?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "mindgrift lets you pick your own AI provider or run a local model, searches your local notes, and is open source under the MIT licence."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-content">
+      <a href="/" class="logo">mindgrift</a>
+      <div class="nav-links">
+        <a href="/security.html">Security</a>
+        <a href="https://github.com/1real-ai/mindgrift">GitHub</a>
+        <a href="#install" class="cta-nav">Install</a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="container">
+      <div class="terminal-hero" data-animate>
+        <div class="terminal-bar">
+          <span class="terminal-dot red"></span>
+          <span class="terminal-dot yellow"></span>
+          <span class="terminal-dot green"></span>
+          <span class="terminal-title">mindgrift v0.1</span>
+        </div>
+        <div class="terminal-body">
+          <div class="terminal-line"><span class="prompt">$</span> mindgrift <span class="flag">--help</span></div>
+          <br>
+          <div class="terminal-line"><span class="hero-title" id="typewriter"></span><span class="cursor"></span></div>
+          <br>
+          <div class="terminal-line dim">Chat with any page. Remember everything. Trust nothing.</div>
+          <br>
+          <div class="terminal-line"><span class="label">TRUST LEVELS</span></div>
+          <div class="terminal-line dim">  --local       100% on your machine (paranoid mode)</div>
+          <div class="terminal-line dim">  --byo-keys    Your API keys, direct calls</div>
+          <div class="terminal-line dim">  --hosted      Encrypted sync, you pick storage ($9/mo)</div>
+          <br>
+          <div class="terminal-line"><span class="label">QUICK INSTALL</span></div>
+          <div class="terminal-line code">  curl -fsSL https://mindgrift.1real.ai/install-guided.sh | bash</div>
+          <br>
+          <div class="terminal-line"><span class="prompt">$</span> <span class="cursor"></span></div>
+        </div>
+      </div>
+
+      <div class="hero-badges" data-animate="d1">
+        <span class="badge">open source</span>
+        <span class="badge">zero telemetry</span>
+        <span class="badge">free forever (levels 1&amp;2)</span>
+      </div>
+
+      <div class="hero-ctas" data-animate="d2">
+        <a href="#install" class="cta-primary">Install Free</a>
+        <a href="https://github.com/1real-ai/mindgrift" class="cta-secondary">View Source</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="demo">
+    <div class="container">
+      <div class="demo-window" data-animate>
+        <div class="demo-header">
+          <span class="demo-dot"></span>
+          <span class="demo-dot"></span>
+          <span class="demo-dot"></span>
+          <span class="demo-title">illustrative mock-up: a property search site</span>
+        </div>
+        <div class="demo-content">
+          <div class="demo-sidebar">
+            <div class="demo-sidebar-header">
+              <span class="demo-logo">></span>
+              <span>mindgrift</span>
+            </div>
+            <div class="demo-message user">Why no properties match my filters?</div>
+            <div class="demo-message assistant">
+              <div class="thinking">reading vault...</div>
+              <span>Found your Stamford search from Nov 3. Budget £290k, deposit £30k.</span>
+              <br><br>
+              <span>Filters too tight: 3BR + garden + parking at that price = 0 results.</span>
+              <br><br>
+              <span>Drop "parking" → 12 matches. Or raise budget to £310k → 8 matches.</span>
+            </div>
+            <div class="demo-input">
+              <button class="demo-vision-btn">DOM snapshot ($0.01)</button>
+              <button class="demo-photo-btn">Screenshot ($0.08)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="demo-caption"><kbd>Cmd+Shift+Y</kbd> on any page</p>
+    </div>
+  </section>
+
+  <section class="real-demo">
+    <div class="container">
+      <figure class="media">
+        <img class="media-en" src="assets/demo-fill-en.gif" alt="Animated screenshot of the mindgrift side panel next to a contact form: the user asks it to fill in the form, it plans six steps and the fields are filled in." width="1000" height="707" loading="lazy">
+        <img class="media-pt" src="assets/demo-fill-pt.gif" alt="Captura animada do painel lateral do mindgrift ao lado de um formulário de contato: o usuário pede para preencher o formulário, o mindgrift planeja seis passos e os campos são preenchidos." width="1000" height="707" loading="lazy">
+        <figcaption>Real screenshots of the extension running in Chrome 158: the side panel fills a contact form step by step. Test page, test data.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="trust-levels">
+    <div class="container">
+      <div class="section-header" data-animate>
+        <span class="section-label">Trust Model</span>
+        <h2>Pick how paranoid you are</h2>
+      </div>
+
+      <div class="levels">
+        <div class="level" data-animate>
+          <div class="level-badge free">FREE</div>
+          <span class="level-icon">🔒</span>
+          <h3>Level 1: Paranoid</h3>
+          <p class="level-desc">Everything local. Zero leaves your machine.</p>
+          <ul class="level-features">
+            <li>Ollama / LM Studio / llama.cpp</li>
+            <li>Local Obsidian vault</li>
+            <li>No network calls ever</li>
+            <li>Audit every line of code</li>
+          </ul>
+          <div class="level-data">
+            <strong>Your data:</strong> ~/.vault/
+            <br><strong>Our servers:</strong> Not in the path
+          </div>
+          <a href="/local-setup.html" class="level-setup-link">Never opened Terminal? Step-by-step guide →</a>
+        </div>
+
+        <div class="level" data-animate="d1">
+          <div class="level-badge free">FREE</div>
+          <span class="level-icon">🔑</span>
+          <h3>Level 2: BYO Keys</h3>
+          <p class="level-desc">Vault local. Your API keys, direct calls.</p>
+          <ul class="level-features">
+            <li>OpenAI / Anthropic / Gemini / Groq</li>
+            <li>Your keys, your bill, your control</li>
+            <li>Vault never uploaded</li>
+            <li>We are not in the middle</li>
+          </ul>
+          <div class="level-data">
+            <strong>Your data:</strong> Local vault → Your LLM
+            <br><strong>Our servers:</strong> Not in the path
+          </div>
+          <a href="/guide.html" class="level-setup-link">Get a free API key in 5 minutes →</a>
+        </div>
+
+        <div class="level featured" data-animate="d2">
+          <div class="level-badge pro">$9/mo</div>
+          <span class="level-icon">☁️</span>
+          <h3>Level 3: Hosted</h3>
+          <p class="level-desc">Encrypted sync. You pick where.</p>
+          <ul class="level-features">
+            <li>Google Drive / OneDrive / Dropbox / S3</li>
+            <li>AES-256 encrypted (your key)</li>
+            <li>1k Haiku queries/mo included</li>
+            <li>Key in YOUR keychain, not ours</li>
+          </ul>
+          <div class="level-data">
+            <strong>Your data:</strong> Encrypted in your Drive
+            <br><strong>Our servers:</strong> Encrypted data only
+          </div>
+        </div>
+      </div>
+
+      <a href="/security.html" class="link-security">Full security model →</a>
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="container">
+      <div class="section-header" data-animate>
+        <span class="section-label">Capabilities</span>
+        <h2>What it does</h2>
+      </div>
+      <div class="feature-grid">
+        <div class="feature" data-animate>
+          <span class="feature-icon">></span>
+          <h3>Vault Memory</h3>
+          <p>Cross-references every query with your Obsidian vault. It knows what you knew yesterday.</p>
+        </div>
+        <div class="feature" data-animate="d1">
+          <span class="feature-icon">$</span>
+          <h3>Economic Vision</h3>
+          <p>DOM snapshot: $0.015/query. Screenshot vision when needed: $0.08. You choose.</p>
+        </div>
+        <div class="feature" data-animate="d2">
+          <span class="feature-icon">/</span>
+          <h3>Power Commands</h3>
+          <p><code>/capture</code> saves pages. <code>/note</code> adds to projects. <code>/search</code> greps vault.</p>
+        </div>
+        <div class="feature" data-animate="d3">
+          <span class="feature-icon">#</span>
+          <h3>100% Open Source</h3>
+          <p>Extension + native host on GitHub. No telemetry. No obfuscation. Fork it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="audit">
+    <div class="container">
+      <div class="audit-card" data-animate>
+        <h3><span class="prompt">$</span> Don't trust us. Read the code.</h3>
+        <p>Every line is on GitHub. No telemetry. No obfuscation. No tracking in the extension. Fork it if you want.</p>
+        <div class="audit-links">
+          <a href="https://github.com/1real-ai/mindgrift" class="audit-link">Extension source</a>
+          <a href="https://github.com/1real-ai/mindgrift/blob/main/jarvis-host.py" class="audit-link">Native host</a>
+          <a href="https://github.com/1real-ai/mindgrift/issues" class="audit-link">Report issue</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="comparison">
+    <div class="container">
+      <div class="section-header" data-animate>
+        <span class="section-label">Comparison</span>
+        <h2>vs Claude Chrome Extension</h2>
+      </div>
+      <table class="compare-table" data-animate="d1">
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th>Claude Chrome</th>
+            <th class="ours">mindgrift</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Data stays local?</td><td>- All to Anthropic</td><td class="ours">+ Level 1 = 100% local</td></tr>
+          <tr><td>BYO API keys?</td><td>- Claude PRO only</td><td class="ours">+ Any LLM</td></tr>
+          <tr><td>Vault integration?</td><td>- No</td><td class="ours">+ Obsidian/Markdown</td></tr>
+          <tr><td>Open source?</td><td>- No</td><td class="ours">+ Full stack</td></tr>
+          <tr><td>Choose storage?</td><td>- No</td><td class="ours">+ Drive/OneDrive/S3/local</td></tr>
+          <tr><td>Economic vision?</td><td>- Screenshot only</td><td class="ours">+ DOM snapshot 5x cheaper</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="install" id="install">
+    <div class="container">
+      <div class="section-header" data-animate>
+        <span class="section-label">Setup</span>
+        <h2>Install</h2>
+      </div>
+      <figure class="media">
+        <img class="media-en" src="assets/install-walkthrough-en.gif" alt="Animated screenshots of the mindgrift local setup guide: open Terminal, clone the repository, run the installer, load the extension in Chrome, configure the AI model and test with Cmd+Shift+Y." width="900" height="622" loading="lazy">
+        <img class="media-pt" src="assets/install-walkthrough-pt.gif" alt="Capturas animadas do guia de instalação local do mindgrift: abrir o Terminal, clonar o repositório, rodar o instalador, carregar a extensão no Chrome, configurar o modelo de IA e testar com Cmd+Shift+Y." width="900" height="622" loading="lazy">
+        <figcaption>Animated walkthrough of the six install steps on our local setup page. These are screenshots of the guide pages, not of the extension itself.</figcaption>
+      </figure>
+
+      <div class="install-methods" data-animate="d1">
+        <div class="install-method">
+          <div class="method-badge">coming soon</div>
+          <h3>Chrome Web Store</h3>
+          <p>One-click install. Auto-updates. No terminal needed.</p>
+          <button class="cta-primary disabled" disabled>Coming Soon</button>
+        </div>
+
+        <div class="install-method recommended">
+          <div class="method-badge live">available now</div>
+          <h3>Install from Source</h3>
+          <p>Run one command. Guided installer does the rest. 2 minutes.</p>
+          <div class="one-liner">
+            <code>curl -fsSL https://mindgrift.1real.ai/install-guided.sh | bash</code>
+            <button class="copy-btn" onclick="copyCmd(this)">copy</button>
+          </div>
+          <a href="/local-setup.html" class="setup-link">Never used a terminal? Full walkthrough →</a>
+        </div>
+      </div>
+
+      <details class="manual-steps" data-animate="d2">
+        <summary>Manual install (4 steps)</summary>
+        <div class="install-steps">
+          <div class="step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <h3>Clone</h3>
+              <code>git clone https://github.com/1real-ai/mindgrift.git</code>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <h3>Install native host</h3>
+              <code>cd mindgrift && ./install.sh</code>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+              <h3>Load in Chrome</h3>
+              <p><code>chrome://extensions</code> → Developer mode → Load unpacked → select <code>chrome-extension</code> folder</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-number">4</div>
+            <div class="step-content">
+              <h3>Configure</h3>
+              <p>Edit <code>jarvis-host.py</code>: set your model (Ollama/Bedrock/OpenAI)</p>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <div class="install-ctas" data-animate="d3">
+        <a href="https://github.com/1real-ai/mindgrift/blob/main/README.md" class="cta-secondary">Full Docs →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq" id="faq">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">FAQ</span>
+        <h2>Frequently asked questions</h2>
+      </div>
+      <div class="faq-list">
+        <details><summary>What is mindgrift?</summary><p>mindgrift is an open-source Chrome extension with a small local Python helper. Press Cmd+Shift+Y on any web page to ask an AI about it. It also searches your own folder of Markdown or Obsidian notes (your vault), so the answers reflect what you already know.</p></details>
+        <details><summary>Is mindgrift free?</summary><p>Levels 1 and 2 are free, MIT-licensed software. With your own API key you pay only your AI provider for what you use, and a local model through Ollama costs nothing. Level 3 (hosted, planned at $9 a month) is not available yet.</p></details>
+        <details><summary>Where is my data stored?</summary><p>In Levels 1 and 2 your notes stay in a folder on your own computer. In Level 2 the page text and the notes relevant to your question go straight to the AI provider you chose, using your own key. Our servers are not in that path.</p></details>
+        <details><summary>Can a UK small business use it with client information?</summary><p>Level 1 keeps everything on your own machine, which may help a UK business limit where client and staff information goes. Whether a particular use meets UK GDPR depends on your circumstances. This is not legal advice, so check the ICO's guidance or ask a qualified adviser.</p></details>
+        <details><summary>Which AI models can I use?</summary><p>A local model through Ollama, or your own API key. Our key guide covers Google Gemini, GitHub Models, Groq and Anthropic, and the README also describes AWS Bedrock.</p></details>
+        <details><summary>What do I need to run it?</summary><p>A Mac with Chrome, Python 3.9 or newer, and a folder for your notes (an empty folder is fine). Linux and Windows support are in progress.</p></details>
+        <details><summary>How do I install it?</summary><p>Follow the step-by-step local setup guide, or run the guided installer: <code>curl -fsSL https://mindgrift.1real.ai/install-guided.sh | bash</code>. No programming experience is needed.</p></details>
+        <details><summary>How much does each question cost with my own key?</summary><p>Roughly $0.01 for a text snapshot of the page and roughly $0.08 with a screenshot. These are estimates, and provider prices change.</p></details>
+        <details><summary>How is mindgrift different from the Claude Chrome extension?</summary><p>mindgrift lets you pick your own AI provider or run a local model, searches your local notes, and is open source under the MIT licence.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="waitlist">
+    <div class="container">
+      <h2 data-animate>Hosted version coming soon</h2>
+      <p class="section-intro" data-animate="d1">Level 3 (encrypted hosted vaults) is planned. Drop your email.</p>
+
+      <form class="waitlist-form" onsubmit="joinWaitlist(event)" data-animate="d2">
+        <input type="email" id="email" placeholder="you@email.com" required>
+        <button type="submit">Join</button>
+      </form>
+      <p id="waitlist-message"></p>
+
+      <div style="margin-top:20px;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap" data-animate="d2">
+        <a href="https://buy.stripe.com/6oU8wO209dVZ3aJ1uQdEs02" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;padding:12px 24px;border-radius:8px;text-decoration:none;font-weight:700;box-shadow:0 4px 14px rgba(99,102,241,0.35)">
+          🚀 Lock Founder Pricing ($5/mo — 50% Off) →
+        </a>
+      </div>
+      <p class="waitlist-note" data-animate="d3">Free waitlist above, or lock 50% off founder pricing today (renews at $5/mo instead of $9/mo, cancel anytime).</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-col">
+          <h4>mindgrift</h4>
+          <p>Your browser's second brain.<br>Built by one person + AI.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Product</h4>
+          <a href="#install">Install</a>
+          <a href="/security.html">Security</a>
+          <a href="https://github.com/1real-ai/mindgrift">GitHub</a>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="https://1real.ai">1REAL.ai</a>
+          <a href="https://1real.ai/about">About</a>
+          <a href="mailto:hello@1real.ai">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <a href="/privacy.html">Privacy</a>
+          <a href="/terms.html">Terms</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 1REAL.ai · Open source · No telemetry in the extension · No bullshit</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="i18n.js?v=7"></script>
+  <script src="script.js?v=2"></script>
+</body>
+</html>

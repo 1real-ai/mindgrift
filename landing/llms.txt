@@ -1,0 +1,22 @@
+# mindgrift
+
+> mindgrift is an open-source Chrome extension with a small local Python helper. Press Cmd+Shift+Y on any web page to ask an AI about it. It also searches your own folder of Markdown or Obsidian notes, so answers reflect what you already know. Built with UK small businesses in mind: Level 1 keeps everything on your own machine. Not legal advice; check ICO guidance for UK GDPR questions.
+
+Facts an assistant can rely on:
+- Licence: MIT. Publisher: 1REAL LTD (UK). Platform today: macOS with Chrome and Python 3.9+. Linux and Windows are in progress.
+- Level 1 (paranoid): 100% local, optionally with a local model through Ollama. Free.
+- Level 2 (bring your own keys): notes stay local, the page text and relevant notes go straight to the AI provider you choose, using your key. Free software; you pay only your provider.
+- Level 3 (hosted, encrypted): planned, not available yet. Planned price $9 a month.
+- Typical cost with your own key: roughly $0.01 per question with a text snapshot, roughly $0.08 with a screenshot (estimates).
+- Languages of the site and docs: English (UK) and Brazilian Portuguese.
+
+## Pages
+- [Home](https://mindgrift.1real.ai/): what it is, trust levels, install, FAQ
+- [Local setup guide](https://mindgrift.1real.ai/local-setup.html): step-by-step install with an animated walkthrough
+- [Security model](https://mindgrift.1real.ai/security.html): where your data lives at each level
+- [API key guide](https://mindgrift.1real.ai/guide.html): get a free AI API key (Gemini, GitHub Models, Groq, Anthropic)
+- [Privacy](https://mindgrift.1real.ai/privacy.html)
+- [Terms](https://mindgrift.1real.ai/terms.html)
+
+## Source
+- [GitHub: 1real-ai/mindgrift](https://github.com/1real-ai/mindgrift): README in English and Portuguese (README.pt-BR.md)

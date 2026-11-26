@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EWBQVM43E0"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-EWBQVM43E0');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Security Model — mindgrift</title>
+  <meta name="description" content="Where your data lives and what stays on your machine.">
+  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="alternate" hreflang="en" href="https://mindgrift.1real.ai/security.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://mindgrift.1real.ai/security.html?lang=pt">
+  <link rel="alternate" hreflang="x-default" href="https://mindgrift.1real.ai/security.html">
+  <link rel="stylesheet" href="i18n.css?v=3">
+</head>
+<body>
+
+  <nav>
+    <div class="nav-content">
+      <a href="/" class="logo">mindgrift</a>
+      <div class="nav-links">
+        <a href="/security.html">Security</a>
+        <a href="https://github.com/1real-ai/mindgrift">GitHub</a>
+        <a href="/#install" class="cta-nav">Install</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="security-page">
+    <div class="container">
+      <h1>Security Model</h1>
+      <p class="intro">Where your data lives and what stays on your machine.</p>
+
+      <section class="security-section">
+        <h2>Where Your Data Lives</h2>
+
+        <div class="level-security">
+          <h3>🔒 Level 1: 100% Local (Paranoid Mode)</h3>
+          <p><strong>How it works:</strong></p>
+          <pre>Browser Extension
+    ↓
+Native Host (your Mac, Python script)
+    ↓
+Your Vault (~/vault or ~/Documents/Obsidian)
+    ↓
+Your LLM:
+  - Ollama (localhost:11434)
+  - LM Studio (localhost:1234)
+  - llama.cpp (local binary)
+  - AWS Bedrock (your keys, direct API)</pre>
+
+          <p><strong>Network calls:</strong> Zero (unless you use Bedrock/OpenAI with your keys)</p>
+          <p><strong>Our servers:</strong> Not involved. Your vault and prompts stay on your Mac.</p>
+          <p><strong>Can we decrypt:</strong> N/A (nothing encrypted, it's local files)</p>
+
+          <div class="proof">
+            <strong>Proof:</strong>
+            <a href="https://github.com/1real-ai/mindgrift/blob/main/jarvis-host.py">Read jarvis-host.py</a> —
+            no network calls except LLM API (if you configure one)
+          </div>
+        </div>
+
+        <div class="level-security">
+          <h3>🔑 Level 2: BYO Keys</h3>
+          <p><strong>How it works:</strong></p>
+          <pre>Browser Extension
+    ↓
+Native Host (your Mac)
+    ↓
+Your Vault (local, never uploaded)
+    ↓
+Your LLM API (direct call from your machine):
+  - OpenAI API (your key)
+  - Anthropic API (your key)
+  - Google Gemini (your key)
+  - Azure OpenAI (your key)</pre>
+
+          <p><strong>Network calls:</strong> Only to the LLM provider YOU chose, with YOUR keys</p>
+          <p><strong>Our servers:</strong> Not involved. Your machine calls OpenAI/Anthropic directly.</p>
+          <p><strong>Can we see your keys:</strong> No. Stored in ~/.aws/credentials or ~/.config/mindgrift (local file on your Mac)</p>
+
+          <div class="proof">
+            <strong>Proof:</strong>
+            <code>grep -r "1real.ai" jarvis-host.py</code> → Zero hits. No calls to our servers.
+          </div>
+        </div>
+
+        <div class="level-security">
+          <h3>☁️ Level 3: Hosted (Coming Dec 2026)</h3>
+          <p><strong>How it works:</strong></p>
+          <pre>Browser Extension
+    ↓
+mindgrift API (Cloudflare Workers, edge)
+    ↓
+Your Encrypted Vault:
+  - Google Drive (your OAuth, encrypted before upload)
+  - Microsoft OneDrive (your OAuth, encrypted)
+  - Dropbox (your OAuth, encrypted)
+  - AWS S3 (your keys, encrypted)
+    ↓
+Your LLM:
+  - Included: 1k Haiku queries/mo (our separate Bedrock account)
+  - BYO: Your OpenAI/Anthropic keys (direct API from edge)</pre>
+
+          <p><strong>Encryption:</strong> AES-256-GCM. Key derived from your password (PBKDF2, 100k iterations)</p>
+          <p><strong>Where key stored:</strong></p>
+          <ul>
+            <li><strong>Client-side:</strong> Browser extension (encrypted with device key)</li>
+            <li><strong>Fallback:</strong> Your OS keychain (macOS Keychain, Windows Credential Manager)</li>
+            <li><strong>Our servers:</strong> Never. We store encrypted vault only.</li>
+          </ul>
+
+          <p><strong>Can we decrypt:</strong> <strong>NO.</strong> Key never leaves your device.</p>
+          <p><strong>What if we're served a warrant:</strong> We hand over encrypted blob. Without your password, it's useless.</p>
+
+          <div class="proof"><strong>Status:</strong> Level 3 (hosted, client-side encrypted) is a design spec, <strong>not built yet</strong>. Levels 1 and 2 ship today and are fully auditable on GitHub.</div>
+        </div>
+      </section>
+
+      <section class="security-section">
+        <h2>Infrastructure Separation</h2>
+
+        <table class="infra-table">
+          <thead>
+            <tr>
+              <th>What</th>
+              <th>Where</th>
+              <th>Access</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Your local notes vault</td>
+              <td>Your Mac (~/vault)</td>
+              <td>Only you</td>
+            </tr>
+            <tr>
+              <td>Our internal tools (1REAL.ai)</td>
+              <td>Private infrastructure, separate from this product</td>
+              <td>Only us (team)</td>
+            </tr>
+            <tr>
+              <td>mindgrift public product</td>
+              <td>Nothing hosted yet. Levels 1/2 run on your machine and your own API keys</td>
+              <td>Separate, no crossover</td>
+            </tr>
+            <tr>
+              <td>Hosted vaults (Level 3)</td>
+              <td>User's Drive/OneDrive/S3 (encrypted)</td>
+              <td>User only (we can't decrypt)</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p><strong>Why this matters:</strong> Your data never touches our internal systems. Public product infrastructure is isolated.</p>
+      </section>
+
+      <section class="security-section">
+        <h2>Open Source Promise</h2>
+
+        <div class="open-source">
+          <div class="repo">
+            <h4>📦 Chrome Extension</h4>
+            <p><a href="https://github.com/1real-ai/mindgrift">View source</a></p>
+            <p>What it does: Injects sidebar, captures page context, sends to native host</p>
+          </div>
+
+          <div class="repo">
+            <h4>🐍 Native Host</h4>
+            <p><a href="https://github.com/1real-ai/mindgrift/blob/main/jarvis-host.py">View source</a></p>
+            <p>What it does: Reads local vault, calls LLM API, returns response</p>
+          </div>
+
+          <div class="repo">
+            <h4>☁️ Backend (Level 3, coming soon)</h4>
+            <p><a href="https://github.com/1real-ai/mindgrift">View source</a></p>
+            <p>What it does: Proxies encrypted vault to user's Drive/OneDrive, can't decrypt</p>
+          </div>
+        </div>
+
+        <p><strong>Audit it yourself:</strong> Clone the repo, read every line, build from source. No binaries.</p>
+      </section>
+
+      <section class="security-section">
+        <h2>What We Track</h2>
+
+        <table class="tracking-table">
+          <thead>
+            <tr>
+              <th>What</th>
+              <th>Do we track?</th>
+              <th>Why</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Your vault content</td>
+              <td><strong>NO</strong></td>
+              <td>Never uploaded (Level 1/2) or encrypted (Level 3)</td>
+            </tr>
+            <tr>
+              <td>Your prompts to LLM</td>
+              <td><strong>NO</strong></td>
+              <td>Direct API call from your machine (or encrypted at edge)</td>
+            </tr>
+            <tr>
+              <td>Pages you visit</td>
+              <td><strong>NO</strong></td>
+              <td>Extension doesn't phone home</td>
+            </tr>
+            <tr>
+              <td>Extension install</td>
+              <td><strong>NO</strong></td>
+              <td>Sideloaded from GitHub, not Chrome Web Store (yet)</td>
+            </tr>
+            <tr>
+              <td>Hosted vault usage (Level 3)</td>
+              <td><strong>YES (metadata only)</strong></td>
+              <td>Billing: # of API calls, storage used. No content.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p><strong>This website</strong> uses Google Tag Manager and Google Analytics 4 to count visits (the site owner's own traffic is excluded). <strong>The extension itself sends no telemetry</strong> and has no analytics of any kind.</p>
+      </section>
+
+      <section class="security-section">
+        <h2>Threat Model</h2>
+
+        <div class="threats">
+          <div class="threat">
+            <h4>❌ Threat: We get hacked</h4>
+            <p><strong>Level 1/2:</strong> No impact. Your data is local.</p>
+            <p><strong>Level 3:</strong> Attacker gets encrypted vaults. Without user passwords, useless.</p>
+          </div>
+
+          <div class="threat">
+            <h4>❌ Threat: Government subpoena</h4>
+            <p><strong>Level 1/2:</strong> We have nothing to hand over.</p>
+            <p><strong>Level 3:</strong> We hand over encrypted vault. They need user's password to decrypt.</p>
+          </div>
+
+          <div class="threat">
+            <h4>❌ Threat: Rogue employee</h4>
+            <p><strong>Level 1/2:</strong> Can't access (data is local).</p>
+            <p><strong>Level 3:</strong> Can see encrypted blob, can't decrypt without user password.</p>
+          </div>
+
+          <div class="threat">
+            <h4>❌ Threat: Supply chain attack (npm package)</h4>
+            <p><strong>Mitigation:</strong> Minimal dependencies. Review <code>package.json</code>. Build from source.</p>
+          </div>
+
+          <div class="threat">
+            <h4>❌ Threat: Chrome extension malware</h4>
+            <p><strong>Mitigation:</strong> Open source. Audit before installing. No auto-updates (yet).</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="security-section">
+        <h2>Report a Vulnerability</h2>
+
+        <p>Found a security issue? Email: <a href="mailto:security@1real.ai">security@1real.ai</a></p>
+
+        <p><strong>PGP key:</strong> <code>TODO</code></p>
+
+        <p><strong>Bug bounty:</strong> Not yet. Public launch first, then HackerOne program.</p>
+      </section>
+
+      <div class="back-cta">
+        <a href="/" class="cta-secondary">← Back to Home</a>
+        <a href="/#install" class="cta-primary">Install Now</a>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-col">
+          <h4>mindgrift</h4>
+          <p>Your browser's second brain</p>
+        </div>
+        <div class="footer-col">
+          <h4>Product</h4>
+          <a href="/#install">Install</a>
+          <a href="/security.html">Security</a>
+          <a href="https://github.com/1real-ai/mindgrift">GitHub</a>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="https://1real.ai">1REAL.ai</a>
+          <a href="https://1real.ai/about">About</a>
+          <a href="mailto:hello@1real.ai">Contact</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 1REAL.ai • Open source</p>
+      </div>
+    </div>
+  </footer>
+<script src="i18n.js?v=7"></script>
+</body>
+</html>

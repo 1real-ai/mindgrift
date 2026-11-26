@@ -1,0 +1,27 @@
+/* language toggle (EN | PT) */
+.lang-toggle { display: inline-flex; gap: 2px; margin-left: 12px; vertical-align: middle; }
+.lang-toggle button {
+  font: inherit; font-size: 0.75rem; line-height: 1; padding: 5px 8px; cursor: pointer;
+  background: transparent; color: inherit; border: 1px solid currentColor; opacity: 0.55; border-radius: 4px;
+}
+.lang-toggle button { display: inline-flex; align-items: center; gap: 6px; }
+.lang-toggle .flag { display: inline-block; width: 18px; height: 12px; border-radius: 2px; background-size: cover; background-position: center; box-shadow: 0 0 0 1px rgba(255,255,255,0.25); }
+.lang-toggle .flag-en { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40'%3E%3Crect width='60' height='40' fill='%23012169'/%3E%3Cpath d='M0 0l60 40M60 0L0 40' stroke='%23fff' stroke-width='8'/%3E%3Cpath d='M0 0l60 40M60 0L0 40' stroke='%23C8102E' stroke-width='3'/%3E%3Cpath d='M30 0v40M0 20h60' stroke='%23fff' stroke-width='13'/%3E%3Cpath d='M30 0v40M0 20h60' stroke='%23C8102E' stroke-width='8'/%3E%3C/svg%3E"); }
+.lang-toggle .flag-pt { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40'%3E%3Crect width='60' height='40' fill='%23009C3B'/%3E%3Cpath d='M30 4l26 16-26 16L4 20z' fill='%23FFDF00'/%3E%3Ccircle cx='30' cy='20' r='8' fill='%23002776'/%3E%3C/svg%3E"); }
+.lang-toggle button:hover { opacity: 0.85; }
+.lang-toggle button.active { opacity: 1; font-weight: 700; }
+
+/* media figures: one image per language, switched by <html lang> */
+.media { margin: 32px auto; max-width: 900px; text-align: center; }
+.media img { display: block; max-width: 100%; height: auto; margin: 0 auto; border: 1px solid var(--border, rgba(255,255,255,0.12)); border-radius: 8px; }
+.media .media-pt { display: none; }
+html[lang="pt-BR"] .media .media-en { display: none; }
+html[lang="pt-BR"] .media .media-pt { display: block; }
+.media figcaption { margin-top: 10px; font-size: 0.8rem; color: var(--text-dim, #888); }
+/* faq */
+.faq { padding: 64px 0; }
+.faq-list { max-width: 760px; margin: 24px auto 0; }
+.faq-list details { border: 1px solid var(--border, rgba(255,255,255,0.1)); border-radius: 8px; padding: 14px 18px; margin-bottom: 10px; background: var(--bg-card, #161616); }
+.faq-list summary { cursor: pointer; font-weight: 700; color: var(--text, #d4d4d4); }
+.faq-list details[open] summary { color: var(--primary, #00ff41); margin-bottom: 8px; }
+.faq-list p { margin: 0; color: var(--text-dim, #999); line-height: 1.6; }

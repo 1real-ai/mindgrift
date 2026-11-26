@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EWBQVM43E0"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-EWBQVM43E0');
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — mindgrift</title>
+  <meta name="description" content="What data mindgrift collects (almost nothing), where it goes, and your rights.">
+  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="alternate" hreflang="en" href="https://mindgrift.1real.ai/privacy.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://mindgrift.1real.ai/privacy.html?lang=pt">
+  <link rel="alternate" hreflang="x-default" href="https://mindgrift.1real.ai/privacy.html">
+  <link rel="stylesheet" href="i18n.css?v=3">
+</head>
+<body>
+
+  <nav>
+    <div class="nav-content">
+      <a href="/" class="logo">mindgrift</a>
+      <div class="nav-links">
+        <a href="/security.html">Security</a>
+        <a href="https://github.com/1real-ai/mindgrift">GitHub</a>
+        <a href="/#install" class="cta-nav">Install</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="security-page">
+    <div class="container">
+      <h1>Privacy Policy</h1>
+      <p class="intro">Last updated: November 5, 2026</p>
+
+      <section class="security-section">
+        <h2>Who we are</h2>
+        <p>mindgrift is a product of <strong>1REAL.ai</strong>. When we say "we", "us", or "our", we mean 1REAL.ai.</p>
+        <p>Contact: <a href="mailto:hello@1real.ai">hello@1real.ai</a></p>
+      </section>
+
+      <section class="security-section">
+        <h2>The short version</h2>
+        <p>The Chrome extension collects <strong>no telemetry</strong>, sends <strong>no analytics</strong>, and stores everything <strong>locally on your machine</strong> unless you explicitly choose otherwise.</p>
+        <p>This website (mindgrift.1real.ai) uses Google Analytics to understand traffic. That's it.</p>
+      </section>
+
+      <section class="security-section">
+        <h2>What the extension collects</h2>
+
+        <div class="threat">
+          <h4>Level 1 (100% Local)</h4>
+          <p><strong>Data collected:</strong> None. Zero network calls. Everything stays in <code>~/.vault/</code>.</p>
+          <p><strong>Third parties:</strong> None (unless you choose a local LLM that phones home, which is on you).</p>
+        </div>
+
+        <div class="threat">
+          <h4>Level 2 (BYO Keys)</h4>
+          <p><strong>Data collected by us:</strong> None.</p>
+          <p><strong>Data sent to your chosen LLM provider:</strong> Page content you explicitly query, sent directly from your machine to the provider's API using your own key. We are not in the middle.</p>
+          <p><strong>Vault data:</strong> Stays local. Never uploaded.</p>
+        </div>
+
+        <div class="threat">
+          <h4>Level 3 (Hosted — coming soon)</h4>
+          <p><strong>Encrypted vault sync:</strong> AES-256 encrypted with your password before leaving your machine. Stored in your chosen cloud (Google Drive, OneDrive, Dropbox, or S3).</p>
+          <p><strong>We store:</strong> Your email, subscription status, and encrypted vault metadata. We cannot decrypt vault contents.</p>
+          <p><strong>LLM queries:</strong> Proxied through our infrastructure only if you opt in. Stripped of personally identifiable information before forwarding.</p>
+        </div>
+      </section>
+
+      <section class="security-section">
+        <h2>What this website collects</h2>
+        <p>mindgrift.1real.ai uses:</p>
+        <ul style="color:var(--text-secondary);line-height:1.8;padding-left:1.5rem">
+          <li><strong>Google Analytics (GA4)</strong> — page views, referral source, country, device type. No personal data. IP anonymization enabled.</li>
+          <li><strong>Stripe</strong> — for optional $1 tips. Stripe processes your payment data under their own <a href="https://stripe.com/privacy" style="color:var(--primary-light)">privacy policy</a>. We receive: email, payment confirmation, country. We do not see your card number.</li>
+        </ul>
+        <p>We do not use cookies for tracking. GA4 uses first-party cookies for session measurement only.</p>
+      </section>
+
+      <section class="security-section">
+        <h2>Your rights</h2>
+        <p>Depending on where you live (GDPR, CCPA, LGPD, etc.), you may have the right to:</p>
+        <ul style="color:var(--text-secondary);line-height:1.8;padding-left:1.5rem">
+          <li><strong>Access</strong> — ask what data we hold about you</li>
+          <li><strong>Delete</strong> — ask us to delete it</li>
+          <li><strong>Portability</strong> — get a copy of your data</li>
+          <li><strong>Object</strong> — opt out of analytics</li>
+        </ul>
+        <p>For Level 1 and 2: we hold nothing, so there is nothing to request.</p>
+        <p>For Level 3 or website data: email <a href="mailto:hello@1real.ai">hello@1real.ai</a> and we will respond within 30 days.</p>
+      </section>
+
+      <section class="security-section">
+        <h2>Data retention</h2>
+        <p><strong>Extension:</strong> Your vault data lives on your machine. Delete it anytime by removing <code>~/.vault/</code>.</p>
+        <p><strong>Website analytics:</strong> Google Analytics retains data for 14 months, then auto-deletes.</p>
+        <p><strong>Stripe:</strong> Payment records retained per financial regulation requirements (typically 7 years).</p>
+      </section>
+
+      <section class="security-section">
+        <h2>Children</h2>
+        <p>mindgrift is not directed at anyone under 16. We do not knowingly collect data from children.</p>
+      </section>
+
+      <section class="security-section">
+        <h2>Changes</h2>
+        <p>We will update this page when the policy changes. Major changes will be noted with a new "Last updated" date at the top.</p>
+      </section>
+
+      <div class="back-cta">
+        <a href="/" class="cta-secondary">← Back to Home</a>
+        <a href="/security.html" class="cta-primary">Security Model →</a>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-col">
+          <h4>mindgrift</h4>
+          <p>Your browser's second brain</p>
+        </div>
+        <div class="footer-col">
+          <h4>Product</h4>
+          <a href="/#install">Install</a>
+          <a href="/security.html">Security</a>
+          <a href="https://github.com/1real-ai/mindgrift">GitHub</a>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="https://1real.ai">1REAL.ai</a>
+          <a href="https://1real.ai/about">About</a>
+          <a href="mailto:hello@1real.ai">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <a href="/privacy.html">Privacy</a>
+          <a href="/terms.html">Terms</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 1REAL.ai &bull; Open source &bull; No telemetry in the extension &bull; No bullshit</p>
+      </div>
+    </div>
+  </footer>
+<script src="i18n.js?v=7"></script>
+</body>
+</html>
