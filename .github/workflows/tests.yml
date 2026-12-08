@@ -3,7 +3,7 @@ name: CI
 on: [push, pull_request]
 
 jobs:
-  build-and-test:
+  test:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -14,26 +14,5 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Install dependencies
-        if: hashFiles('package.json') != ''
-        run: |
-          if [ -f package-lock.json ]; then
-            npm ci
-          else
-            echo "No package-lock.json; skipping npm ci"
-          fi
-
-      - name: Lint check
-        if: hashFiles('package.json') != ''
-        run: |
-          npm run lint 2>/dev/null || echo "No lint script defined"
-
-      - name: Run unit tests
-        if: hashFiles('package.json') != ''
-        run: |
-          npm test 2>/dev/null || echo "No test script defined"
-
-      - name: Verify manifest
-        if: hashFiles('manifest.json') != ''
-        run: |
-          python3 -c "import json; m = json.load(open('manifest.json')); assert m.get('name'), 'Missing manifest name'; assert m.get('version'), 'Missing manifest version'; print('Manifest valid')"
+      - name: Run verification
+        run: make verify-fast
