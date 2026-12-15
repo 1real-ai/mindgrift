@@ -18,3 +18,7 @@ jobs:
       # the old steps hid failures behind "|| echo".
       - name: Run verification
         run: make verify-fast
+
+      - name: Verify manifest
+        run: |
+          python3 -c "import json; m = json.load(open('manifest.json')); assert m.get('name'), 'Missing manifest name'; assert m.get('version'), 'Missing manifest version'; print('Manifest valid')"
