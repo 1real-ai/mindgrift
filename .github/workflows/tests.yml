@@ -14,5 +14,7 @@ jobs:
         with:
           node-version: '20'
 
+      # Makefile (already on main): node --test tests/manifest.test.js tests/landing.test.js. A failing test fails the job;
+      # the old steps hid failures behind "|| echo".
       - name: Run verification
         run: make verify-fast
